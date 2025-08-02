@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Day Quiz Game</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff5f8;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 90%;
+            width: 500px;
+            margin: auto;
+            background-color: #ffe3ec;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(255, 0, 128, 0.2);
+        }
+        h1 {
+            color: #d63384;
+            font-size: 1.8em;
+        }
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            background-color: #f06595;
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            width: 80%;
+        }
+        button:hover {
+            background-color: #d63384;
+        }
+        .question {
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+        .hidden {
+            display: none;
+        }
+        label {
+            display: block;
+            margin: 8px 0;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Happy Friendship Day! 🎉</h1>
+        <div id="start">
+            <input type="text" id="yourName" placeholder="Your name" />
+            <br><br>
+            <input type="text" id="friendName" placeholder="Friend's name" />
+            <br><br>
+            <button onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <div id="quiz" class="hidden">
+            <div class="question" id="question"></div>
+            <div id="options"></div>
+            <button onclick="nextQuestion()">Next</button>
+        </div>
+
+        <div id="result" class="hidden"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "What is your friend's favourite color?",
+                options: ["Red", "Blue", "Green", "Black"],
+                answer: "Black"
+            },
+            {
+                q: "Which game do you both enjoy playing together?",
+                options: ["Chess", "Sending Reels", "Ludo", "Badminton"],
+                answer: "Sending Reels"
+            },
+            {
+                q: "When did you both become friends?",
+                options: ["In school", "In college", "In tuition", "On social media"],
+                answer: "In school"
+            }
+        ];
+
+        let current = 0;
+        let score = 0;
+        let yourName = "";
+        let friendName = "";
+
+        function startQuiz() {
+            yourName = document.getElementById("yourName").value;
+            friendName = document.getElementById("friendName").value;
+            if (!yourName || !friendName) {
+                alert("Please enter both names!");
+                return;
+            }
+            document.getElementById("start").classList.add("hidden");
+            document.getElementById("quiz").classList.remove("hidden");
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[current];
+            document.getElementById("question").innerText = (current + 1) + ". " + q.q;
+            const optionsDiv = document.getElementById("options");
+            optionsDiv.innerHTML = "";
+            q.options.forEach(opt => {
+                optionsDiv.innerHTML += `<label><input type="radio" name="option" value="${opt}"> ${opt}</label>`;
+            });
+        }
+
+        function nextQuestion() {
+            const options = document.getElementsByName("option");
+            let selected = "";
+            options.forEach(opt => {
+                if (opt.checked) selected = opt.value;
+            });
+            if (!selected) {
+                alert("Please select an answer!");
+                return;
+            }
+            if (selected === questions[current].answer) score++;
+            current++;
+            if (current < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById("quiz").classList.add("hidden");
+            const resultDiv = document.getElementById("result");
+            resultDiv.classList.remove("hidden");
+            resultDiv.innerHTML = `<h2>🎈 Quiz Over! 🎈</h2>
+                <p>You scored ${score}/${questions.length}</p>`;
+            if (score === 3) {
+                resultDiv.innerHTML += `<p>✨ You and ${friendName} are true besties! ✨</p>`;
+            } else if (score === 2) {
+                resultDiv.innerHTML += `<p>😊 You know ${friendName} quite well!</p>`;
+            } else {
+                resultDiv.innerHTML += `<p>🤔 Time to know ${friendName} better!</p>`;
+            }
+            resultDiv.innerHTML += `<p>Happy Friendship Day, ${yourName} and ${friendName}! 🌸</p>`;
+        }
+    </script>
+</body>
+</html>
